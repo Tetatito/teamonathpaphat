@@ -298,3 +298,269 @@ document.getElementById('heart-button').addEventListener('click',()=>{
 </script>
 </body>
 </html>
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4a102b">
+<title>จดหมายถึงนัทพพัฒน์ ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+:root{--pink:#f8c5d5;--wine:#58152f;--gold:#f4d69b}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:#250b1c;color:#fff4f7;
+ font-family:'Kanit',sans-serif;font-weight:300;
+ overflow-x:hidden
+}
+button{font-family:inherit;cursor:pointer}
+.rail{
+ position:fixed;top:0;bottom:0;width:13px;z-index:20;
+ display:flex;align-items:center;justify-content:center;
+ writing-mode:vertical-rl;font-size:17px;letter-spacing:5px;
+ background:linear-gradient(180deg,#f8d8e4,#b94e76,#f8d8e4);
+ box-shadow:0 0 18px #ff9abb55
+}
+.rail.left{left:0}
+.rail.right{right:0}
+.rail span{filter:drop-shadow(0 1px 3px #54132d)}
+.scene{
+ min-height:100svh;position:relative;overflow:hidden;
+ display:flex;align-items:center;justify-content:center;
+ padding:42px 27px;
+ background:
+ radial-gradient(ellipse at 50% 25%,#87345288,transparent 52%),
+ radial-gradient(ellipse at 10% 85%,#6c234c66,transparent 45%),
+ linear-gradient(160deg,#21091c,#42152e 55%,#1b0819)
+}
+.scene:before{
+ content:"";position:absolute;inset:12px 20px;
+ border:1px solid #f2c98d88;pointer-events:none
+}
+.scene:after{
+ content:"";position:absolute;inset:18px 26px;
+ border:1px solid #e9a8bd55;pointer-events:none
+}
+.glow{
+ position:absolute;width:250px;height:250px;border-radius:50%;
+ background:#e96e9b19;filter:blur(35px);
+ animation:breathe 5s ease-in-out infinite alternate
+}
+@keyframes breathe{to{transform:scale(1.4);opacity:.45}}
+.intro{
+ width:100%;max-width:520px;text-align:center;z-index:2;
+ animation:appear 1.6s ease both
+}
+.kicker{color:var(--gold);letter-spacing:4px;font-size:12px}
+.ornament{color:var(--gold);font-size:24px;margin:15px 0}
+h1{
+ font-family:'Charm','Kanit',cursive;font-size:clamp(35px,9vw,57px);
+ line-height:1.55;color:#ffe0e9;margin:12px 0;
+ text-shadow:0 0 20px #ff91b966,0 3px 12px #170510
+}
+.subtitle{font-size:16px;color:#f8cad9;line-height:2}
+.big-heart{
+ display:inline-block;font-size:45px;
+ animation:heartbeat 1.5s ease-in-out infinite;
+ filter:drop-shadow(0 0 12px #ff6f9c)
+}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.17)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.btn{
+ border:1px solid var(--gold);border-radius:40px;padding:14px 31px;
+ color:#fff4f7;background:linear-gradient(135deg,#a43a66,#63203f);
+ box-shadow:0 0 22px #ff88b433,inset 0 0 12px #ffffff0c;
+ font-size:16px;letter-spacing:1px;transition:.3s
+}
+.btn:active{transform:scale(.96)}
+.btn:hover{box-shadow:0 0 30px #ff9fbe77}
+.open-btn{margin-top:24px;animation:appear 2s ease both}
+.hint{font-size:12px;color:#dca6b9;margin-top:14px}
+.falling{
+ position:fixed;top:-45px;left:0;z-index:30;pointer-events:none;
+ animation:fall linear forwards;will-change:transform
+}
+@keyframes fall{
+ 0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0}
+ 10%{opacity:.9}
+ 100%{transform:translate3d(var(--drift),110vh,0) rotate(var(--spin));opacity:0}
+}
+#letterSection{display:none}
+#letterSection.visible{display:block}
+.curtain-stage{
+ position:fixed;inset:0;z-index:50;display:none;
+ pointer-events:none
+}
+.curtain-stage.play{display:block}
+.curtain{
+ position:absolute;top:0;bottom:0;width:51%;
+ background:
+ repeating-linear-gradient(90deg,transparent 0 18px,#00000016 19px 23px),
+ linear-gradient(90deg,#340b23,#8d2c52 35%,#55112f 72%,#260719);
+ box-shadow:inset 0 0 35px #170411,inset 0 0 0 4px #d4a26b66;
+ transition:transform 2.2s cubic-bezier(.7,0,.2,1)
+}
+.curtain.left{left:0;border-right:4px solid #e8c38c}
+.curtain.right{right:0;border-left:4px solid #e8c38c}
+.curtain-stage.play .left{transform:translateX(-103%)}
+.curtain-stage.play .right{transform:translateX(103%)}
+.curtain-stage .tie{
+ position:absolute;top:0;bottom:0;width:10px;
+ background:linear-gradient(90deg,#c99b59,#f4dfad,#9d713c);
+ left:calc(50% - 5px)
+}
+.letter-scene{padding-top:55px;padding-bottom:70px}
+.paper{
+ position:relative;width:100%;max-width:650px;padding:30px 22px;
+ color:#59253b;text-align:center;
+ background:linear-gradient(145deg,#fff6f0,#f9e2e6 65%,#f4d4df);
+ border:1px solid #eac58e;border-radius:5px;
+ box-shadow:0 15px 65px #08020c99;
+ animation:paperin 1.1s ease both
+}
+@keyframes paperin{from{opacity:0;transform:translateY(25px) scale(.97)}to{opacity:1;transform:none}}
+.paper:before{
+ content:"";position:absolute;inset:8px;border:1px solid #bd8a8e;
+ pointer-events:none
+}
+.paper h2{
+ font-family:'Charm','Kanit',cursive;font-size:clamp(28px,7vw,39px);
+ color:#922f58;line-height:1.5;margin:13px 0
+}
+.paper .divider{color:#b77a48;letter-spacing:6px;margin:18px 0}
+.letter-text{
+ font-size:15px;line-height:2.05;text-align:left;
+ white-space:normal;overflow-wrap:anywhere
+}
+.letter-text p{margin:0 0 18px}
+.closing{
+ margin-top:28px;font-family:'Charm','Kanit',cursive;
+ font-size:clamp(29px,8vw,42px);color:#a12857;
+ animation:heartbeat 1.8s infinite
+}
+.signature{font-size:13px;color:#986477;margin-top:18px}
+.back-btn{margin-top:28px}
+footer{padding:24px;text-align:center;color:#dca5b9;font-size:12px}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:600px){
+ .paper{padding:44px 48px}
+ .letter-text{font-size:17px;line-height:2.1}
+ .scene{padding-left:45px;padding-right:45px}
+ .rail{width:19px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<div class="rail left"><span>🇲🇽　✿　🇲🇽</span></div>
+<div class="rail right"><span>🇹🇭　✿　🇹🇭</span></div>
+
+<section class="scene" id="home">
+ <div class="glow"></div>
+ <div class="intro">
+  <div class="kicker">จากเม็กซิโกถึงประเทศไทย</div>
+  <div class="ornament">✧･ﾟ: *✧･ﾟ:* ♡ *:･ﾟ✧*:･ﾟ✧</div>
+  <div class="big-heart">♥</div>
+  <h1>ฉันรักนัทพพัฒน์มากนะ</h1>
+  <p class="subtitle">
+   แม้เราจะอยู่ห่างกันคนละซีกโลก<br>
+   แต่หัวใจของฉันอยู่ใกล้เธอเสมอ
+  </p>
+  <div class="ornament">❀ ❦ ❀</div>
+  <button class="btn open-btn" id="openBtn">อ่านต่อ ♥</button>
+  <p class="hint">กดตรงนี้เพื่อเปิดจดหมายจากหัวใจของฉัน</p>
+ </div>
+</section>
+
+<div class="curtain-stage" id="curtainStage" aria-hidden="true">
+ <div class="curtain left"></div>
+ <div class="curtain right"></div>
+ <div class="tie"></div>
+</div>
+
+<section id="letterSection">
+ <div class="scene letter-scene">
+  <article class="paper">
+   <div class="divider">❦ ✧ ❦</div>
+   <h2>ไกลกันหลายพันกิโลเมตร<br>แต่หัวใจเราอยู่ดวงเดียวกัน ❤️</h2>
+   <div class="divider">♡ ─── ❀ ─── ♡</div>
+
+   <div class="letter-text">
+    <p>เขาว่ากันว่าโลกใบนี้กว้างใหญ่เกินกว่าที่คนสองคนจะได้พบกันโดยบังเอิญ แต่แล้วเธอก็ปรากฏตัวขึ้นจากมุมหนึ่งของโลกที่อยู่ห่างไกลจากฉันเหลือเกิน ทำให้ฉันคิดว่าบางทีระยะทางอาจเป็นเพียงบททดสอบเล็ก ๆ สำหรับคนสองคนที่มีสิ่งสวยงามอยากแบ่งปันให้กัน</p>
+
+    <p>ฉันอยู่ที่เม็กซิโก ส่วนเธออยู่ที่ประเทศไทย แม้ระหว่างเราจะมีมหาสมุทร ความแตกต่างของเวลา และระยะทางหลายพันกิโลเมตร แต่มีสิ่งหนึ่งที่ฉันอยากให้เธอจดจำไว้เสมอว่า เมื่อฉันคิดถึงเธอ ระยะทางทั้งหมดก็เหมือนไม่มีอยู่จริง</p>
+
+    <p>ถ้าฉันสามารถขอพรจากจักรวาลได้ ฉันคงไม่ขอความร่ำรวย หรือขอให้ได้เดินทางไปทุกแห่งบนโลก ฉันจะขอเพียงโอกาสที่จะได้อยู่เคียงข้างเธอ มองเข้าไปในดวงตาของเธอ และบอกเธอว่าเธอเป็นคนพิเศษสำหรับฉันมากเพียงใด</p>
+
+    <p>ฉันอยากเป็นคนที่ทำให้เธอยิ้มได้หลังจากวันที่เหนื่อยล้า เป็นคนที่คอยเตือนเธอว่าเธอวิเศษเพียงใด เป็นคนที่รับฟังเรื่องราวของเธอ แม้ว่าฉันอาจจะไม่เข้าใจทุกคำพูด และเป็นคนที่หาวิธีนับพันเพื่อแสดงให้เธอเห็นว่าเธอสำคัญกับฉันมากแค่ไหน</p>
+
+    <p>ฉันอยากรู้จักทุกสิ่งเล็ก ๆ น้อย ๆ เกี่ยวกับตัวเธอ ทั้งความฝัน ความกลัว เพลงโปรดของเธอ สิ่งที่ทำให้เธอหัวเราะ รวมถึงนิสัยเล็ก ๆ ที่บางทีอาจไม่มีใครสังเกตเห็น</p>
+
+    <p>และถ้าวันหนึ่งฉันโชคดีพอที่จะได้เดินทางไปประเทศไทย ฉันคงไม่อยากรู้จักเพียงทิวทัศน์ วัดวาอาราม หรือเมืองที่สวยงามของที่นั่นเท่านั้น ฉันอยากรู้จักโลกผ่านสายตาของเธอ เพราะฉันมั่นใจว่าทุกสถานที่จะสวยงามยิ่งขึ้น หากฉันได้แบ่งปันช่วงเวลานั้นกับเธอ</p>
+
+    <p>ฉันไม่รู้ว่าโชคชะตาเตรียมอะไรไว้ให้เราบ้าง แต่มีสิ่งหนึ่งที่ฉันรู้แน่นอน นั่นคือฉันดีใจมากจริง ๆ ที่เส้นทางของเราได้มาบรรจบกัน</p>
+
+    <p>เพราะในบรรดาผู้คนหลายล้านคน ในประเทศที่แตกต่างกัน และใต้ท้องฟ้าที่ไม่เหมือนกัน ฉันกลับโชคดีที่ได้พบเธอ</p>
+
+    <p>จากเม็กซิโกไปจนถึงประเทศไทย หากหัวใจของฉันสามารถเดินทางข้ามระยะทางทั้งหมดนั้นได้ ฉันมั่นใจว่ามันจะหาทางไปหาเธอได้เสมอ ❤️</p>
+   </div>
+
+   <div class="divider">❀ ── ♡ ── ❀</div>
+   <div class="closing">ฉันรักเธอมากนะ นัทพพัฒน์ ❤️</div>
+   <p class="signature">ส่งความรักจากเม็กซิโกถึงเธอในประเทศไทย 🇲🇽 💗 🇹🇭</p>
+   <button class="btn back-btn" id="backBtn">กลับไปหน้าแรก ♥</button>
+  </article>
+ </div>
+ <footer>เขียนด้วยหัวใจ ส่งถึงเธอเพียงคนเดียว ♡</footer>
+</section>
+
+<script>
+const symbols=["🌹","🌸","🌷","💗","💕","♡","✿"];
+function makePetal(){
+ const el=document.createElement("span");
+ el.className="falling";
+ el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+ el.style.left=Math.random()*100+"vw";
+ el.style.fontSize=(12+Math.random()*17)+"px";
+ el.style.setProperty("--drift",(Math.random()*150-75)+"px");
+ el.style.setProperty("--spin",(Math.random()*600-300)+"deg");
+ el.style.animationDuration=(6+Math.random()*7)+"s";
+ document.body.appendChild(el);
+ setTimeout(()=>el.remove(),14000);
+}
+setInterval(makePetal,350);
+
+const openBtn=document.getElementById("openBtn");
+const curtain=document.getElementById("curtainStage");
+const letter=document.getElementById("letterSection");
+
+openBtn.addEventListener("click",()=>{
+ curtain.classList.add("play");
+ curtain.style.display="block";
+ curtain.setAttribute("aria-hidden","false");
+ setTimeout(()=>{
+  letter.classList.add("visible");
+  window.scrollTo({top:window.innerHeight,behavior:"smooth"});
+ },1050);
+ setTimeout(()=>{
+  curtain.style.display="none";
+  curtain.classList.remove("play");
+  curtain.setAttribute("aria-hidden","true");
+ },2500);
+});
+
+document.getElementById("backBtn").addEventListener("click",()=>{
+ letter.classList.remove("visible");
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+</script>
+</body>
+</html>
