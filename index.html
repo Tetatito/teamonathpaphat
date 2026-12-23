@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#390d27">
+<title>จดหมายรักถึง NATHPAPHAT ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Itim&display=swap');
+
+:root {
+  --pink:#ffd5e5;
+  --wine:#681638;
+  --gold:#f8dba5;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:#210b1b;color:#fff0f5;
+  font-family:'Itim',sans-serif;overflow-x:hidden;
+}
+button{font:inherit;cursor:pointer}
+.sky{
+  position:fixed;inset:0;pointer-events:none;overflow:hidden;
+  z-index:5;
+}
+.fall{
+  position:absolute;top:-50px;left:var(--x);
+  font-size:var(--size);opacity:0;
+  animation:fall var(--duration) linear var(--delay) infinite;
+  filter:drop-shadow(0 0 7px #ff91ba);
+}
+@keyframes fall{
+  0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0}
+  10%{opacity:.9}
+  90%{opacity:.8}
+  100%{transform:translate3d(var(--drift),110vh,0) rotate(540deg);opacity:0}
+}
+.flag-rail{
+  position:fixed;top:0;bottom:0;width:15px;z-index:8;
+  background:linear-gradient(to bottom,
+  #ed2939 0 16.66%,#fff 16.66% 33.33%,
+  #ed2939 33.33% 50%,#fff 50% 66.66%,
+  #ed2939 66.66% 83.33%,#fff 83.33%);
+  box-shadow:0 0 14px #ff8cb9;
+}
+.flag-rail.left{left:0}
+.flag-rail.right{right:0}
+.flag-rail:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to bottom,
+  transparent 0 20%,#002868 20% 80%,transparent 80%);
+  opacity:.95;
+}
+.flag-rail.right:after{
+  background:linear-gradient(to bottom,
+  transparent 0 20%,#241d4f 20% 80%,transparent 80%);
+}
+.page{
+  width:min(760px,calc(100% - 46px));
+  margin:0 auto;padding:32px 0 65px;
+}
+.hero{
+  min-height:94svh;display:flex;align-items:center;
+  justify-content:center;text-align:center;position:relative;
+}
+.glow{
+  position:absolute;width:260px;height:260px;border-radius:50%;
+  background:#e62e78;filter:blur(100px);opacity:.24;
+  animation:pulse 4s ease-in-out infinite;
+}
+@keyframes pulse{50%{transform:scale(1.3);opacity:.4}}
+.hero-content{position:relative;z-index:2;width:100%}
+.eyebrow{letter-spacing:4px;color:var(--gold);font-size:14px}
+h1{
+  font-family:'Charm',cursive;font-size:clamp(43px,10vw,76px);
+  line-height:1.45;color:#ffe4ee;margin:18px 0;
+  text-shadow:0 0 18px #ff609c,0 0 45px #c11a68;
+  animation:appear 2s ease both;
+}
+@keyframes appear{
+  from{opacity:0;transform:translateY(24px) scale(.95)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.subtitle{font-size:20px;color:#ffd0e2}
+.heart-big{
+  font-size:48px;display:inline-block;
+  animation:heartbeat 1.3s infinite;
+  filter:drop-shadow(0 0 14px #ff508f);
+}
+@keyframes heartbeat{
+  0%,100%{transform:scale(1)}
+  15%{transform:scale(1.2)}
+  30%{transform:scale(1)}
+  45%{transform:scale(1.13)}
+}
+.flags{font-size:29px;letter-spacing:9px;margin:28px 0}
+.btn{
+  border:1px solid #ffd2e4;border-radius:40px;padding:14px 32px;
+  color:#53102e;background:linear-gradient(135deg,#ffe6ef,#f7a9c9);
+  box-shadow:0 0 22px #f56ba966;transition:.3s;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 32px #ff79b5}
+.hint{font-size:14px;color:#e7b6cb;margin-top:15px}
+#letter-section{scroll-margin-top:25px}
+.curtain-wrap{
+  position:relative;overflow:hidden;border-radius:20px;
+  min-height:0;margin:20px 0;
+}
+.curtain{
+  position:absolute;z-index:3;inset:0;display:flex;
+  pointer-events:none;
+}
+.curtain:before,.curtain:after{
+  content:"";width:50%;height:100%;
+  background:repeating-linear-gradient(90deg,
+  #580b31 0,#8f174e 18%,#4a0929 35%,#7c1646 52%);
+  box-shadow:inset 0 0 30px #210718;
+  transition:transform 1.8s cubic-bezier(.77,0,.18,1);
+}
+.curtain:after{background:repeating-linear-gradient(90deg,
+  #7c1646 0,#4a0929 20%,#8f174e 42%,#580b31 65%)}
+.opened .curtain:before{transform:translateX(-105%)}
+.opened .curtain:after{transform:translateX(105%)}
+.curtain-label{
+  position:absolute;z-index:4;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  color:#ffe1b4;font-family:'Charm',cursive;
+  font-size:clamp(24px,6vw,40px);white-space:nowrap;
+  text-shadow:0 0 14px #ff8eb8;transition:opacity .5s;
+}
+.opened .curtain-label{opacity:0}
+.letter{
+  opacity:0;transform:translateY(20px);
+  background:linear-gradient(145deg,#fff2f6,#ffe1eb);
+  color:#6b2344;padding:clamp(20px,5vw,42px);
+  border:3px double #d88aa9;border-radius:20px;
+  box-shadow:0 0 30px #ff8db533;
+  transition:opacity 1s 1s,transform 1s 1s;
+  position:relative;
+}
+.opened .letter{opacity:1;transform:translateY(0)}
+.letter:before{
+  content:"";position:absolute;inset:8px;
+  border:1px solid #dca1b6;border-radius:13px;
+  pointer-events:none;
+}
+.letter h2{
+  font-family:'Charm',cursive;text-align:center;
+  color:#a1265c;font-size:clamp(27px,6vw,40px);
+  line-height:1.5;margin:4px 0 25px;
+}
+.letter p{
+  font-size:17px;line-height:2.05;margin:0 0 20px;
+  text-align:left;position:relative;
+}
+.letter .closing{
+  font-family:'Charm',cursive;text-align:center;
+  font-size:35px;color:#bd245e;margin:30px 0 10px;
+}
+.letter .signature{text-align:center;font-size:28px;color:#ad2a60}
+.end{
+  text-align:center;padding:60px 0 15px;
+}
+.end h2{
+  font-family:'Charm',cursive;font-size:clamp(36px,9vw,62px);
+  color:#ffc5dd;text-shadow:0 0 25px #ff4f99;
+  animation:heartbeat 1.5s infinite;
+}
+.end p{color:#eeb5cc;font-size:16px}
+.small-heart{font-size:24px;cursor:pointer;display:inline-block;padding:8px}
+.small-heart:active{transform:scale(1.6)}
+footer{text-align:center;color:#b97c9a;font-size:13px;padding-top:25px}
+@media(max-width:480px){
+ .page{width:calc(100% - 40px);padding-top:20px}
+ .flag-rail{width:10px}
+ .letter p{font-size:16px;line-height:1.95}
+ .flags{margin:22px 0}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;
+ animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="flag-rail left"></div>
+<div class="flag-rail right"></div>
+<div class="sky" id="sky"></div>
+
+<main class="page">
+<section class="hero">
+ <div class="glow"></div>
+ <div class="hero-content">
+  <div class="eyebrow">จากเม็กซิโกถึงประเทศไทย</div>
+  <div class="flags">🇲🇽 ❤️ 🇹🇭</div>
+  <div class="heart-big">♥</div>
+  <h1>ฉันรักคุณมาก<br>NATHPAPHAT</h1>
+  <p class="subtitle">คุณคือคนพิเศษในหัวใจของฉัน</p>
+  <p>แม้เราจะอยู่ห่างกัน แต่หัวใจของฉันอยู่ใกล้คุณเสมอ</p>
+  <div style="margin-top:35px">
+   <button class="btn" id="more">ดูเพิ่มเติม ♥</button>
+  </div>
+  <div class="hint">♡ มีข้อความหนึ่งที่ฉันอยากให้คุณอ่าน ♡</div>
+ </div>
+</section>
+
+<section id="letter-section">
+ <div class="curtain-wrap" id="stage">
+  <div class="curtain"></div>
+  <div class="curtain-label">จดหมายจากหัวใจ ♥</div>
+  <article class="letter" id="letter">
+   <h2>หลายพันกิโลเมตร<br>แต่หัวใจเราอยู่ดวงเดียวกัน ❤️</h2>
+
+   <p>เขาว่ากันว่าโลกนี้กว้างใหญ่เกินกว่าที่คนสองคนจะได้พบกันโดยบังเอิญ แต่แล้วคุณก็ปรากฏตัวขึ้น จากอีกมุมหนึ่งของโลกที่แสนไกลจากฉัน และทำให้ฉันคิดว่าบางทีระยะทางอาจเป็นเพียงบททดสอบเล็ก ๆ สำหรับคนสองคนที่มีสิ่งสวยงามอยากแบ่งปันให้กัน</p>
+
+   <p>ฉันอยู่ที่เม็กซิโก ส่วนคุณอยู่ที่ประเทศไทย แม้ระหว่างเราจะมีมหาสมุทร ความแตกต่างของเวลา และระยะทางนับพันกิโลเมตร แต่มีสิ่งหนึ่งที่ฉันอยากให้คุณจดจำไว้เสมอว่า เมื่อฉันคิดถึงคุณ ระยะทางทั้งหมดก็ไม่มีความหมายอีกต่อไป</p>
+
+   <p>ถ้าฉันสามารถขอพรจากจักรวาลได้ ฉันจะไม่ขอความร่ำรวย หรือขอให้ได้เดินทางไปทุกแห่งบนโลก ฉันจะขอเพียงโอกาสที่จะได้อยู่เคียงข้างคุณ มองเข้าไปในดวงตาของคุณ และบอกว่าคุณเป็นคนพิเศษสำหรับฉันมากแค่ไหน</p>
+
+   <p>ฉันอยากเป็นคนที่ทำให้คุณยิ้มได้หลังจากวันที่เหนื่อยล้า เป็นคนที่คอยเตือนให้คุณรู้ว่าคุณช่างวิเศษเพียงใด เป็นคนที่รับฟังเรื่องราวของคุณ แม้ว่าฉันจะไม่เข้าใจทุกคำพูด และเป็นคนที่หาวิธีนับพันเพื่อแสดงให้คุณเห็นว่าคุณสำคัญกับฉันมากแค่ไหน</p>
+
+   <p>ฉันอยากรู้จักทุกรายละเอียดเล็ก ๆ ของคุณ ทั้งความฝัน ความกลัว เพลงโปรด สิ่งที่ทำให้คุณหัวเราะ รวมถึงนิสัยเล็ก ๆ ที่บางทีอาจไม่มีใครสังเกตเห็น นอกจากฉัน</p>
+
+   <p>และถ้าวันหนึ่งฉันโชคดีพอที่จะได้เดินทางไปประเทศไทย ฉันไม่ได้อยากรู้จักเพียงทิวทัศน์ วัดวาอาราม หรือเมืองที่สวยงามของประเทศคุณเท่านั้น แต่ฉันอยากรู้จักโลกใบนี้ผ่านสายตาของคุณ เพราะฉันมั่นใจว่าทุกสถานที่จะสวยงามยิ่งขึ้น หากได้แบ่งปันช่วงเวลานั้นกับคุณ</p>
+
+   <p>ฉันไม่รู้ว่าโชคชะตาเตรียมอะไรไว้ให้เราบ้าง แต่มีสิ่งหนึ่งที่ฉันรู้แน่นอน นั่นคือฉันดีใจมากเหลือเกินที่เส้นทางของเราได้มาบรรจบกัน</p>
+
+   <p>เพราะท่ามกลางผู้คนนับล้าน ในประเทศที่แตกต่างกัน และภายใต้ท้องฟ้าที่ไม่เหมือนกัน ฉันกลับโชคดีที่ได้พบคุณ</p>
+
+   <p>จากเม็กซิโกถึงประเทศไทย หากหัวใจของฉันสามารถเดินทางข้ามระยะทางทั้งหมดนั้นได้ ฉันมั่นใจว่ามันจะหาทางไปหาคุณได้เสมอ ❤️</p>
+
+   <div class="closing">ฉันรักคุณมากนะ ❤️</div>
+   <div class="signature">NATHPAPHAT ♡</div>
+   <div style="text-align:center;font-size:30px;margin-top:20px">🇲🇽 💗 🇹🇭</div>
+  </article>
+ </div>
+</section>
+
+<section class="end">
+ <div class="heart-big">💗</div>
+ <h2>ฉันรักคุณมากนะ</h2>
+ <p>ไม่ว่าจะอยู่ไกลกันแค่ไหน<br>คุณก็ยังเป็นคนสำคัญในหัวใจของฉันเสมอ</p>
+ <div id="heart-button" class="small-heart" title="หัวใจ">❤️</div>
+ <div class="flags">🇲🇽 💕 🇹🇭</div>
+ <footer>เขียนด้วยความรัก จากหัวใจดวงหนึ่งถึงอีกดวงหนึ่ง ♡</footer>
+</section>
+</main>
+
+<script>
+const sky=document.getElementById('sky');
+const symbols=['🌸','🌹','💗','💕','🌺','♥'];
+function makePetal(){
+ const el=document.createElement('span');
+ el.className='fall';
+ el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+ el.style.setProperty('--x',Math.random()*100+'%');
+ el.style.setProperty('--size',(12+Math.random()*18)+'px');
+ el.style.setProperty('--duration',(7+Math.random()*9)+'s');
+ el.style.setProperty('--delay',(-Math.random()*15)+'s');
+ el.style.setProperty('--drift',(-90+Math.random()*180)+'px');
+ sky.appendChild(el);
+}
+for(let i=0;i<32;i++)makePetal();
+
+const stage=document.getElementById('stage');
+document.getElementById('more').addEventListener('click',()=>{
+ if(!stage.classList.contains('opened')){
+  stage.classList.add('opened');
+  document.getElementById('more').textContent='เปิดจดหมายแล้ว ♥';
+  setTimeout(()=>{
+   document.getElementById('letter-section').scrollIntoView({
+    behavior:'smooth',block:'start'
+   });
+  },650);
+ }else{
+  document.getElementById('letter-section').scrollIntoView({behavior:'smooth'});
+ }
+});
+
+document.getElementById('heart-button').addEventListener('click',()=>{
+ for(let i=0;i<12;i++){
+  const h=document.createElement('span');
+  h.className='fall';
+  h.textContent=['💖','💗','❤️','💕'][Math.floor(Math.random()*4)];
+  h.style.left=(20+Math.random()*60)+'%';
+  h.style.top=(25+Math.random()*50)+'%';
+  h.style.setProperty('--x',(20+Math.random()*60)+'%');
+  h.style.setProperty('--size',(20+Math.random()*20)+'px');
+  h.style.setProperty('--duration',(3+Math.random()*3)+'s');
+  h.style.setProperty('--delay','0s');
+  h.style.setProperty('--drift',(-100+Math.random()*200)+'px');
+  sky.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+ }
+});
+</script>
+</body>
+</html>
